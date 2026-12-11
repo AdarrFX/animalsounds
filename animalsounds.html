@@ -3,12 +3,53 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>Play Sound on Click Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animal Sounds</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg: #FFF8F0;
+      --surface: #FFFDF8;
+      --ink: #3D3A36;
+      --border-main: #5EC4C0;
+      --border-selection: #73B844;
+      --accent-pink: #FC69C3;
+      --muted: #8A857E;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: Arial, sans-serif;
+      font-family: "Nunito", sans-serif;
       text-align: center;
-      margin-top: 50px;
+      margin: 0;
+      padding: 40px 16px 60px;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    .intro {
+      max-width: 640px;
+      margin: 0 auto 28px;
+    }
+
+    .intro h1 {
+      font-weight: 800;
+      font-size: clamp(1.75rem, 4vw, 2.4rem);
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .intro p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      font-weight: 600;
     }
 
     button {
@@ -17,6 +58,7 @@
       cursor: pointer;
       background-color: transparent;
       border: none;
+      font-family: inherit;
     }
 
     .main {
@@ -26,24 +68,10 @@
       flex-direction: row;
       max-width: 1400px;
       position: relative;
-    }
-
-    .main::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      border-radius: 25px;
-      padding: 4px;
-      background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3, #54a0ff);
-      -webkit-mask: 
-        linear-gradient(#fff 0 0) content-box, 
-        linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
+      background: var(--surface);
+      border: 4px solid var(--border-main);
+      border-radius: 28px;
+      padding: 12px 8px;
     }
 
     .main-col {
@@ -51,40 +79,144 @@
     }
 
     .main-buttoncontainer {
-      margin: 40px 0;
+      margin: 28px 0;
     }
-
-    .selection {
-      border: 2px solid orange;
-      display: flex;
-      margin: 0 auto;
-      width: 90%;
-      border-radius: 15px;
-    }
-
-    .selection-col {
-      width: 50%;
-    }
-
-    .selected-image {}
 
     .animal-button {
-      padding: 0;
+      padding: 8px;
       min-width: 200px;
+      border-radius: 20px;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .animal-button:hover {
+      transform: scale(1.04);
+    }
+
+    .animal-button:focus-visible {
+      outline: 3px solid var(--accent-pink);
+      outline-offset: 4px;
+    }
+
+    .animal-button.is-selected {
+      background-color: rgba(115, 184, 68, 0.18);
+      box-shadow: 0 0 0 3px var(--border-selection);
     }
 
     .animal-img {
       width: 100%;
       image-rendering: pixelated;
+      display: block;
+    }
+
+    .selection {
+      border: 4px solid var(--border-selection);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin: 28px auto 0;
+      width: 90%;
+      max-width: 1400px;
+      border-radius: 24px;
+      background: var(--surface);
+      padding: 28px 32px;
+      min-height: 180px;
+    }
+
+    .selection-col {
+      width: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .selection-col--image {
+      flex: 0 0 auto;
+    }
+
+    .selection-col--name {
+      flex: 1 1 auto;
+      text-align: left;
+    }
+
+    .selected-image {
+      width: min(180px, 40vw);
+      height: auto;
+      image-rendering: pixelated;
+      display: none;
+      transform-origin: center bottom;
+    }
+
+    .selected-image.is-visible {
+      display: block;
+    }
+
+    .selection-name {
+      margin: 0;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .selection-prompt {
+      margin: 0;
+      width: 100%;
+      color: var(--muted);
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .selection.is-active .selection-prompt {
+      display: none;
+    }
+
+    .selection:not(.is-active) .selection-col--image,
+    .selection:not(.is-active) .selection-col--name {
+      display: none;
+    }
+
+    .wiggle-animation {
+      animation: wiggle 0.45s ease-in-out 1;
+    }
+
+    @keyframes wiggle {
+      0%   { transform: rotate(0deg) scale(1); }
+      25%  { transform: rotate(-6deg) scale(1.05); }
+      50%  { transform: rotate(6deg) scale(1.05); }
+      75%  { transform: rotate(-3deg) scale(1.02); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .rock-animation {
+      animation: rock 0.7s ease-in-out 1;
+    }
+
+    @keyframes rock {
+      0%   { transform: rotate(0deg); }
+      20%  { transform: rotate(-8deg); }
+      40%  { transform: rotate(8deg); }
+      60%  { transform: rotate(-5deg); }
+      80%  { transform: rotate(4deg); }
+      100% { transform: rotate(0deg); }
     }
 
     @media (max-width: 768px) {
+      body {
+        padding: 28px 12px 48px;
+      }
+
+      .main {
+        flex-direction: column;
+        width: 95%;
+      }
+
       .main-col {
         width: 100%;
       }
 
       .main-buttoncontainer {
-        margin: 20px 0;
+        margin: 16px 0;
       }
 
       .animal-button {
@@ -93,168 +225,161 @@
 
       .animal-img {
         max-width: 150px;
+        margin: 0 auto;
       }
 
       .selection {
         flex-direction: column;
         width: 95%;
+        gap: 12px;
+        padding: 24px 20px;
       }
 
-      .selection-col {
-        width: 100%;
+      .selection-col--name {
+        text-align: center;
       }
     }
-
-    .wiggle-animation {
-      animation: wiggle 0.5s ease-in-out 1;
-    }
-
-    @keyframes wiggle {
-      0%   { transform: skewX(0deg) scaleY(1.4) rotateZ(10deg); }
-      10%  { transform: skewX(-7deg) scaleY(1.3); }
-      20%  { transform: skewX(7deg) scaleY(1.2); }
-      30%  { transform: skewX(-6deg) scaleY(1.0)rotateZ(8deg); }
-      40%  { transform: skewX(5deg) scaleY(0.8); }
-      50%  { transform: skewX(-4deg) scaleY(0.9)rotateZ(5deg); }
-      60%  { transform: skewX(3deg) scaleY(1) rotateZ(3deg); }
-      70%  { transform: skewX(-2deg) scaleY(1); }
-      80%  { transform: skewX(1deg) scaleY(1); }
-      90%  { transform: skewX(0deg) scaleY(1); }
-      100% { transform: skewX(0deg) scaleY(1) rotateZ(0deg); }
-    }
-
-    
   </style>
 </head>
 
 <body>
 
-  <!-- <h1>Play Sound on Click</h1> -->
-  <button id="playBtn">Play Sound</button>
+  <header class="intro">
+    <h1>Animal Sounds</h1>
+    <p>A tiny animal-sounds toy — built with curiosity in mind.</p>
+  </header>
 
   <div class="main">
 
     <div class="main-col">
-      <div class="main-buttoncontainer"><button class="animal-button" id="animal1"><img src="img/cat.png"
-            class="animal-img"></button></div>
-      <div class="main-buttoncontainer"><button class="animal-button" id="animal2"><img src="img/dog.png"
-            class="animal-img"></button></div>
-
-      <div class="main-buttoncontainer"><button class="animal-button" id="animal3"><img src="img/horse.png"
-            class="animal-img"></button></div>
-
-      <div class="main-buttoncontainer"><button class="animal-button" id="animal4"><img src="img/duck.png"
-            class="animal-img"></button></div>
-
+      <div class="main-buttoncontainer">
+        <button class="animal-button" id="animal1" type="button" data-name="Cat" data-image="img/cat.png" aria-label="Cat">
+          <img src="img/cat.png" class="animal-img" alt="">
+        </button>
+      </div>
+      <div class="main-buttoncontainer">
+        <button class="animal-button" id="animal2" type="button" data-name="Dog" data-image="img/dog.png" aria-label="Dog">
+          <img src="img/dog.png" class="animal-img" alt="">
+        </button>
+      </div>
+      <div class="main-buttoncontainer">
+        <button class="animal-button" id="animal3" type="button" data-name="Horse" data-image="img/horse.png" aria-label="Horse">
+          <img src="img/horse.png" class="animal-img" alt="">
+        </button>
+      </div>
+      <div class="main-buttoncontainer">
+        <button class="animal-button" id="animal4" type="button" data-name="Duck" data-image="img/duck.png" aria-label="Duck">
+          <img src="img/duck.png" class="animal-img" alt="">
+        </button>
+      </div>
     </div>
+
     <div class="main-col">
-
-      <div class="main-buttoncontainer"><button class="animal-button" id="animal5"><img src="img/sheep.png"
-            class="animal-img"></button></div>
-
-      <div class="main-buttoncontainer"><button class="animal-button" id="animal6"><img src="img/cow.png"
-            class="animal-img"></button></div>
-
-      <div class="main-buttoncontainer"><button class="animal-button" id="animal7"><img src="img/pig.png"
-            class="animal-img"></button></div>
-
-      <div class="main-buttoncontainer"><button class="animal-button" id="animal8"><img src="img/chicken.png"
-            class="animal-img"></button></div>
-
+      <div class="main-buttoncontainer">
+        <button class="animal-button" id="animal5" type="button" data-name="Sheep" data-image="img/sheep.png" aria-label="Sheep">
+          <img src="img/sheep.png" class="animal-img" alt="">
+        </button>
+      </div>
+      <div class="main-buttoncontainer">
+        <button class="animal-button" id="animal6" type="button" data-name="Cow" data-image="img/cow.png" aria-label="Cow">
+          <img src="img/cow.png" class="animal-img" alt="">
+        </button>
+      </div>
+      <div class="main-buttoncontainer">
+        <button class="animal-button" id="animal7" type="button" data-name="Pig" data-image="img/pig.png" aria-label="Pig">
+          <img src="img/pig.png" class="animal-img" alt="">
+        </button>
+      </div>
+      <div class="main-buttoncontainer">
+        <button class="animal-button" id="animal8" type="button" data-name="Chicken" data-image="img/chicken.png" aria-label="Chicken">
+          <img src="img/chicken.png" class="animal-img" alt="">
+        </button>
+      </div>
     </div>
 
   </div>
-  <div class="selection">
-    <div class="selection-col">
-      <figure>
-        <img class="selected-image" src="https://placehold.co/300" alt="A beautiful scenery">
-        <figcaption>Scenery at Sunset</figcaption>
-      </figure>
+
+  <div class="selection" id="selection" aria-live="polite">
+    <p class="selection-prompt">Tap an animal!</p>
+    <div class="selection-col selection-col--image">
+      <img class="selected-image" id="selectedImage" src="" alt="">
     </div>
-    <div class="selection-col">
-      <h2>Here's some text!</h2>
+    <div class="selection-col selection-col--name">
+      <h2 class="selection-name" id="selectedName"></h2>
     </div>
   </div>
 
-  <!-- Audio element -->
-  <audio id="clickSound" preload="auto">
-    <source src="https://archive.org/download/24-piano-keys/key21.mp3" type="audio/mp3">
-    Your browser does not support the audio element.
-  </audio>
   <audio id="buttonsound1" preload="auto">
     <source src="snd/cat.mp3" type="audio/mp3">
-    Your browser does not support the audio element.
   </audio>
   <audio id="buttonsound2" preload="auto">
     <source src="snd/dog.mp3" type="audio/mp3">
-    Your browser does not support the audio element.
   </audio>
   <audio id="buttonsound3" preload="auto">
     <source src="snd/horse.mp3" type="audio/mp3">
-    Your browser does not support the audio element.
   </audio>
   <audio id="buttonsound4" preload="auto">
     <source src="snd/duck.mp3" type="audio/mp3">
-    Your browser does not support the audio element.
   </audio>
   <audio id="buttonsound5" preload="auto">
     <source src="snd/sheep.mp3" type="audio/mp3">
-    Your browser does not support the audio element.
   </audio>
   <audio id="buttonsound6" preload="auto">
     <source src="snd/cow.mp3" type="audio/mp3">
-    Your browser does not support the audio element.
   </audio>
   <audio id="buttonsound7" preload="auto">
     <source src="snd/pig.mp3" type="audio/mp3">
-    Your browser does not support the audio element.
   </audio>
   <audio id="buttonsound8" preload="auto">
     <source src="snd/chicken.mp3" type="audio/mp3">
-    Your browser does not support the audio element.
   </audio>
 
   <script>
-
+    const selection = document.getElementById("selection");
+    const selectedImage = document.getElementById("selectedImage");
+    const selectedName = document.getElementById("selectedName");
     const buttonlist = document.getElementsByClassName("animal-button");
+
+    function getRandomFloat(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function restartAnimation(element, className) {
+      element.classList.remove(className);
+      void element.offsetWidth;
+      element.classList.add(className);
+    }
+
+    function showSelectedAnimal(button) {
+      const name = button.dataset.name;
+      const image = button.dataset.image;
+
+      selectedImage.src = image;
+      selectedImage.alt = name;
+      selectedImage.classList.add("is-visible");
+      selectedName.textContent = name;
+      selection.classList.add("is-active");
+
+      restartAnimation(selectedImage, "rock-animation");
+    }
 
     Array.from(buttonlist).forEach((button, index) => {
       button.addEventListener("click", () => {
-        button.classList.remove('wiggle-animation');
-        void button.offsetWidth;
-        button.classList.add('wiggle-animation');
+        Array.from(buttonlist).forEach((btn) => btn.classList.remove("is-selected"));
+        button.classList.add("is-selected");
+
+        restartAnimation(button, "wiggle-animation");
+        showSelectedAnimal(button);
 
         const audio = document.getElementById("buttonsound" + (index + 1));
         audio.currentTime = 0;
         audio.preservesPitch = false;
         audio.playbackRate = 1 + getRandomFloat(-0.25, 0.25);
-        audio.play().catch(err => {
+        audio.play().catch((err) => {
           console.error("Playback failed:", err);
-          alert("Unable to play sound. Please check your browser settings.");
         });
       });
-
     });
-
-    document.getElementById('playBtn').addEventListener('click', function () {
-      const audio = document.getElementById('clickSound');
-
-      // Reset playback position to start
-      audio.currentTime = 0;
-
-      // Play sound with error handling
-      audio.play().catch(err => {
-        console.error("Playback failed:", err);
-        alert("Unable to play sound. Please check your browser settings.");
-      });
-    });
-
-function getRandomFloat(min, max) {
-  return Math.random() * (max - min) + min;
-}
-
-
-
   </script>
 
 </body>
