@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Animal Sounds</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,7 +84,7 @@
     }
 
     .main-buttoncontainer {
-      margin: 28px 0;
+      margin: 0;
     }
 
     .animal-button {
@@ -244,46 +244,136 @@
     }
 
     @media (max-width: 768px) {
+      html,
       body {
-        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        overscroll-behavior: none;
+      }
+
+      body {
+        min-height: 0;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        padding:
+          env(safe-area-inset-top)
+          env(safe-area-inset-right)
+          env(safe-area-inset-bottom)
+          env(safe-area-inset-left);
+      }
+
+      .intro {
+        flex-shrink: 0;
+        margin-bottom: 8px;
       }
 
       .content {
+        flex: 1;
+        min-height: 0;
         flex-direction: column;
       }
 
       .main {
-        /* flex-direction: column; */
+        flex: 1;
+        min-height: 0;
         width: 95%;
+        margin: 0 auto;
+        padding: 8px 4px;
       }
 
       .main-col {
-        width: 100%;
+        flex: 1;
+        width: auto;
+        min-width: 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
       }
 
       .main-buttoncontainer {
-        margin: 16px 0;
+        flex: 1;
+        min-height: 0;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
 
       .animal-button {
-        min-width: auto;
+        flex: 1;
+        min-width: 0;
+        min-height: 0;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4px;
       }
 
       .animal-img {
-        max-width: 150px;
+        height: 100%;
+        width: auto;
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
         margin: 0 auto;
       }
 
       .selection {
+        flex-shrink: 0;
         flex-direction: column;
-        /* width: 95%; */
-        gap: 12px;
-        padding: 24px 20px;
-        /* margin: 0; */
+        width: 95%;
+        gap: 8px;
+        padding: 12px 16px;
+        min-height: 0;
+        margin: 8px auto 0;
       }
 
       .selection-col--name {
         text-align: center;
+      }
+
+      .selected-image {
+        width: min(120px, 28vw);
+      }
+
+      #animal-description {
+        margin: 4px 0 0;
+      }
+    }
+
+    @media (max-width: 768px) and (max-height: 500px) {
+      .intro {
+        margin-bottom: 4px;
+      }
+
+      .intro h1 {
+        font-size: 1.25rem;
+        margin-bottom: 2px;
+      }
+
+      .intro p {
+        font-size: 0.85rem;
+      }
+
+      .selection {
+        gap: 4px;
+        padding: 6px 12px;
+      }
+
+      .selection-name {
+        font-size: 1.15rem;
+      }
+
+      .selection-prompt,
+      #animal-description {
+        margin: 0;
+        font-size: 0.85rem;
+      }
+
+      .selected-image {
+        width: min(48px, 16vw);
       }
     }
   </style>
