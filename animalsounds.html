@@ -33,6 +33,11 @@
       min-height: 100vh;
     }
 
+    .content {
+      display: flex;
+      flex-direction: row;
+    }
+
     .intro {
       max-width: 640px;
       margin: 0 auto 28px;
@@ -84,7 +89,7 @@
 
     .animal-button {
       padding: 8px;
-      min-width: 200px;
+      min-width: 120px;
       border-radius: 20px;
       transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
@@ -106,22 +111,28 @@
     .animal-img {
       width: 100%;
       image-rendering: pixelated;
+      margin: 0 auto;
       display: block;
     }
 
     .selection {
       border: 4px solid var(--border-selection);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 24px;
-      margin: 28px auto 0;
+      margin: 20px auto;
       width: 90%;
       max-width: 1400px;
       border-radius: 24px;
       background: var(--surface);
       padding: 28px 32px;
       min-height: 180px;
+    }
+
+    .selection-container {
+      display: flex;
     }
 
     .selection-col {
@@ -181,11 +192,25 @@
     }
 
     @keyframes wiggle {
-      0%   { transform: rotate(0deg) scale(1); }
-      25%  { transform: rotate(-6deg) scale(1.05); }
-      50%  { transform: rotate(6deg) scale(1.05); }
-      75%  { transform: rotate(-3deg) scale(1.02); }
-      100% { transform: rotate(0deg) scale(1); }
+      0% {
+        transform: rotate(0deg) scale(1);
+      }
+
+      25% {
+        transform: rotate(-6deg) scale(1.05);
+      }
+
+      50% {
+        transform: rotate(6deg) scale(1.05);
+      }
+
+      75% {
+        transform: rotate(-3deg) scale(1.02);
+      }
+
+      100% {
+        transform: rotate(0deg) scale(1);
+      }
     }
 
     .rock-animation {
@@ -193,21 +218,42 @@
     }
 
     @keyframes rock {
-      0%   { transform: rotate(0deg); }
-      20%  { transform: rotate(-8deg); }
-      40%  { transform: rotate(8deg); }
-      60%  { transform: rotate(-5deg); }
-      80%  { transform: rotate(4deg); }
-      100% { transform: rotate(0deg); }
+      0% {
+        transform: rotate(0deg);
+      }
+
+      20% {
+        transform: rotate(-8deg);
+      }
+
+      40% {
+        transform: rotate(8deg);
+      }
+
+      60% {
+        transform: rotate(-5deg);
+      }
+
+      80% {
+        transform: rotate(4deg);
+      }
+
+      100% {
+        transform: rotate(0deg);
+      }
     }
 
     @media (max-width: 768px) {
       body {
-        padding: 28px 12px 48px;
+        padding: 0;
+      }
+
+      .content {
+        flex-direction: column;
       }
 
       .main {
-        flex-direction: column;
+        /* flex-direction: column; */
         width: 95%;
       }
 
@@ -230,9 +276,10 @@
 
       .selection {
         flex-direction: column;
-        width: 95%;
+        /* width: 95%; */
         gap: 12px;
         padding: 24px 20px;
+        /* margin: 0; */
       }
 
       .selection-col--name {
@@ -243,69 +290,81 @@
 </head>
 
 <body>
-
   <header class="intro">
     <h1>Animal Sounds</h1>
     <p>A tiny animal-sounds toy — built with curiosity in mind.</p>
   </header>
+  <div class="content">
+    <div class="main">
 
-  <div class="main">
+      <div class="main-col">
+        <div class="main-buttoncontainer">
+          <button class="animal-button" id="animal1" type="button" data-name="Cat" data-image="img/cat.png"
+            aria-label="Cat" data-animaldescription="Cats are small, cute felines that love chasing things.">
+            <img src="img/cat.png" class="animal-img" alt="">
+          </button>
+        </div>
+        <div class="main-buttoncontainer">
+          <button class="animal-button" id="animal2" type="button" data-name="Dog" data-image="img/dog.png"
+            aria-label="Dog" data-animaldescription="Dogs are man's best friend!">
+            <img src="img/dog.png" class="animal-img" alt="">
+          </button>
+        </div>
+        <div class="main-buttoncontainer">
+          <button class="animal-button" id="animal3" type="button" data-name="Horse" data-image="img/horse.png"
+            aria-label="Horse" data-animaldescription="Horses can carry people!">
+            <img src="img/horse.png" class="animal-img" alt="">
+          </button>
+        </div>
+        <div class="main-buttoncontainer">
+          <button class="animal-button" id="animal4" type="button" data-name="Duck" data-image="img/duck.png"
+            aria-label="Duck" data-animaldescription="Ducks love being near water.">
+            <img src="img/duck.png" class="animal-img" alt="">
+          </button>
+        </div>
+      </div>
 
-    <div class="main-col">
-      <div class="main-buttoncontainer">
-        <button class="animal-button" id="animal1" type="button" data-name="Cat" data-image="img/cat.png" aria-label="Cat">
-          <img src="img/cat.png" class="animal-img" alt="">
-        </button>
+      <div class="main-col">
+        <div class="main-buttoncontainer">
+          <button class="animal-button" id="animal5" type="button" data-name="Sheep" data-image="img/sheep.png"
+            aria-label="Sheep" data-animaldescription="Sheep are fluffy and make wool!">
+            <img src="img/sheep.png" class="animal-img" alt="">
+          </button>
+        </div>
+        <div class="main-buttoncontainer">
+          <button class="animal-button" id="animal6" type="button" data-name="Cow" data-image="img/cow.png"
+            aria-label="Cow" data-animaldescription="Cows give milk.">
+            <img src="img/cow.png" class="animal-img" alt="">
+          </button>
+        </div>
+        <div class="main-buttoncontainer">
+          <button class="animal-button" id="animal7" type="button" data-name="Pig" data-image="img/pig.png"
+            aria-label="Pig" data-animaldescription="Pigs are messy, but still cute!">
+            <img src="img/pig.png" class="animal-img" alt="">
+          </button>
+        </div>
+        <div class="main-buttoncontainer">
+          <button class="animal-button" id="animal8" type="button" data-name="Chicken" data-image="img/chicken.png"
+            aria-label="Chicken" data-animaldescription="Chickens lay eggs for us to eat!">
+            <img src="img/chicken.png" class="animal-img" alt="">
+          </button>
+        </div>
       </div>
-      <div class="main-buttoncontainer">
-        <button class="animal-button" id="animal2" type="button" data-name="Dog" data-image="img/dog.png" aria-label="Dog">
-          <img src="img/dog.png" class="animal-img" alt="">
-        </button>
-      </div>
-      <div class="main-buttoncontainer">
-        <button class="animal-button" id="animal3" type="button" data-name="Horse" data-image="img/horse.png" aria-label="Horse">
-          <img src="img/horse.png" class="animal-img" alt="">
-        </button>
-      </div>
-      <div class="main-buttoncontainer">
-        <button class="animal-button" id="animal4" type="button" data-name="Duck" data-image="img/duck.png" aria-label="Duck">
-          <img src="img/duck.png" class="animal-img" alt="">
-        </button>
-      </div>
+
     </div>
 
-    <div class="main-col">
-      <div class="main-buttoncontainer">
-        <button class="animal-button" id="animal5" type="button" data-name="Sheep" data-image="img/sheep.png" aria-label="Sheep">
-          <img src="img/sheep.png" class="animal-img" alt="">
-        </button>
+    <div class="selection" id="selection" aria-live="polite">
+      <div class="selection-container">
+      <p class="selection-prompt">Tap an animal!</p>
+      <div class="selection-col selection-col--image">
+        <img class="selected-image" id="selectedImage" src="" alt="">
       </div>
-      <div class="main-buttoncontainer">
-        <button class="animal-button" id="animal6" type="button" data-name="Cow" data-image="img/cow.png" aria-label="Cow">
-          <img src="img/cow.png" class="animal-img" alt="">
-        </button>
+      <div class="selection-col selection-col--name">
+        <h2 class="selection-name" id="selectedName"></h2>
+      </div></div>
+      <div class="selection-information">
+        <p id="animal-description"></p>
       </div>
-      <div class="main-buttoncontainer">
-        <button class="animal-button" id="animal7" type="button" data-name="Pig" data-image="img/pig.png" aria-label="Pig">
-          <img src="img/pig.png" class="animal-img" alt="">
-        </button>
-      </div>
-      <div class="main-buttoncontainer">
-        <button class="animal-button" id="animal8" type="button" data-name="Chicken" data-image="img/chicken.png" aria-label="Chicken">
-          <img src="img/chicken.png" class="animal-img" alt="">
-        </button>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="selection" id="selection" aria-live="polite">
-    <p class="selection-prompt">Tap an animal!</p>
-    <div class="selection-col selection-col--image">
-      <img class="selected-image" id="selectedImage" src="" alt="">
-    </div>
-    <div class="selection-col selection-col--name">
-      <h2 class="selection-name" id="selectedName"></h2>
     </div>
   </div>
 
@@ -339,6 +398,7 @@
     const selectedImage = document.getElementById("selectedImage");
     const selectedName = document.getElementById("selectedName");
     const buttonlist = document.getElementsByClassName("animal-button");
+    const animaldescription = document.getElementById("animal-description");
 
     function getRandomFloat(min, max) {
       return Math.random() * (max - min) + min;
@@ -353,11 +413,13 @@
     function showSelectedAnimal(button) {
       const name = button.dataset.name;
       const image = button.dataset.image;
+      const desc = button.dataset.animaldescription;
 
       selectedImage.src = image;
       selectedImage.alt = name;
       selectedImage.classList.add("is-visible");
       selectedName.textContent = name;
+      animaldescription.textContent = desc;
       selection.classList.add("is-active");
 
       restartAnimation(selectedImage, "rock-animation");
