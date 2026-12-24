@@ -169,6 +169,7 @@
       image-rendering: pixelated;
       display: none;
       transform-origin: center bottom;
+      margin-right: 10px;
     }
 
     .selected-image.is-visible {
@@ -197,6 +198,20 @@
     .selection:not(.is-active) .selection-col--image,
     .selection:not(.is-active) .selection-col--name {
       display: none;
+    }
+
+    .bounce-animation {
+      animation-name: bounce;
+      animation-duration: 0.2s;
+      animation-timing-function: linear;
+      animation-iteration-count: 2;
+      animation-direction: normal;
+      animation-fill-mode: both;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
     }
 
     .wiggle-animation {
@@ -525,7 +540,7 @@
       animaldescription.textContent = desc;
       selection.classList.add("is-active");
 
-      restartAnimation(selectedImage, "rock-animation");
+      restartAnimation(selectedImage, "bounce-animation");
     }
 
     Array.from(buttonlist).forEach((button, index) => {
